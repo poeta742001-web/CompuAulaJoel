@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaquita Marina | Expedición Digital</title>
+    <link href="https://imggraficos.gruporeforma.com/2021/07/va_02_greenpeace_mexico.jpg" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: hsl(200, 50%, 4%);
+            --ocean-blue: hsl(195, 100%, 23%);
+            --teal: hsl(180, 82%, 31%);
+            --sand: hsl(44, 65%, 72%);
+            --alert: hsl(8, 79%, 38%);
+            --white: hsl(0, 0%, 95%);
+            --muted: hsl(200, 10%, 75%);
+            --card-bg: hsla(200, 40%, 8%, 0.5);
+            --border: hsl(200, 30%, 18%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--deep-blue);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ===== BUBBLES ===== */
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+        .bubbles-container { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, hsla(180, 82%, 31%, 0.3), transparent);
+            border: 1px solid hsla(180, 82%, 31%, 0.15);
+            animation: float-up linear infinite;
+        }
+
+        /* ===== ENTRANCE ANIMATIONS ===== */
+        @keyframes hero-title {
+            from { opacity: 0; transform: translateY(-30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes hero-line {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scroll-dot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(12px); }
+        }
+
+        /* ===== HERO ===== */
+        header {
+            position: relative;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(rgba(0,5,15,0.5), rgba(0,5,15,0.3)),
+                        url('https://imggraficos.gruporeforma.com/2021/07/va_02_greenpeace_mexico.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, hsla(200,50%,4%,0.6), hsla(200,50%,4%,0.4), var(--deep-blue));
+        }
+        .hero-content { position: relative; z-index: 2; padding: 0 1.5rem; }
+
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.8rem, 8vw, 6rem);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--sand);
+            text-shadow: 4px 4px 0px var(--ocean-blue);
+            animation: hero-title 1.2s ease-out both;
+        }
+        .hero-line {
+            height: 4px; width: 12rem; margin: 1.5rem auto;
+            background: linear-gradient(to right, transparent, var(--teal), transparent);
+            animation: hero-line 0.8s ease-out 0.8s both;
+        }
+        header .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 300;
+            max-width: 640px;
+            margin: 0 auto;
+            color: var(--muted);
+            animation: fade-up 0.8s ease-out 1s both;
+        }
+
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; z-index: 2;
+            width: 24px; height: 40px;
+            border: 2px solid hsla(180,82%,31%,0.5);
+            border-radius: 999px;
+            display: flex; justify-content: center;
+            animation: fade-up 1s ease-out 1.8s both;
+        }
+        .scroll-dot {
+            width: 6px; height: 6px;
+            background: var(--teal);
+            border-radius: 50%;
+            margin-top: 8px;
+            animation: scroll-dot 1.5s ease-in-out infinite;
+        }
+
+        /* ===== CONTENT ===== */
+        .main-content {
+            position: relative; z-index: 1;
+            max-width: 1100px;
+            margin: -5rem auto 0;
+            padding: 0 1rem 3rem;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 1.25rem;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 15px 50px -12px rgba(0,0,0,0.6);
+            transition: transform 0.5s ease, border-color 0.5s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-8px);
+            border-color: hsla(180, 82%, 31%, 0.5);
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--teal);
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 700;
+            border-bottom: 2px solid var(--teal);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        p { font-size: 1.1rem; line-height: 1.8; color: var(--muted); }
+        strong { color: var(--white); }
+        em { font-style: italic; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .data-box {
+            background: hsla(180, 82%, 31%, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px dashed hsla(180, 82%, 31%, 0.3);
+        }
+        .data-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--sand);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: var(--alert);
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--sand);
+            padding-left: 1.5rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            color: var(--sand);
+            font-style: italic;
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            position: relative; z-index: 1;
+            background: hsla(200, 50%, 4%, 0.8);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border);
+            padding: 4rem 1.5rem;
+            text-align: center;
+        }
+        .team-list {
+            list-style: none; padding: 0;
+            display: flex; justify-content: center;
+            gap: 1rem; flex-wrap: wrap;
+        }
+        .team-list li {
+            background: var(--ocean-blue);
+            padding: 0.6rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease;
+        }
+        .team-list li:hover { transform: scale(1.05); }
+
+        footer .credits {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 768px) {
+            .section-card { padding: 1.5rem; }
+            .main-content { margin-top: -2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Bubbles -->
+<div class="bubbles-container" id="bubbles"></div>
+
+<!-- Hero -->
+<header>
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Vaquita Marina</h1>
+        <div class="hero-line"></div>
+        <p class="subtitle">Investigación sobre la urgencia biológica en el Alto Golfo de California</p>
+    </div>
+    <div class="scroll-indicator"><div class="scroll-dot"></div></div>
+</header>
+
+<!-- Content -->
+<div class="main-content">
+
+    <section class="section-card reveal">
+        <h2>01. Introducción al Conflicto</h2>
+        <p>La vaquita marina (<em>Phocoena sinus</em>) no es solo el cetáceo más pequeño del mundo, sino también el símbolo más crítico de la extinción en el siglo XXI. Este proyecto analiza cómo la actividad humana y el comercio ilegal han empujado a esta especie al borde de la desaparición total.</p>
+        <div class="info-grid">
+            <div class="data-box">
+                <h3>Objetivo General</h3>
+                <p>Documentar y difundir la crisis poblacional de la vaquita marina bajo una perspectiva crítica, evaluando la efectividad de las actuales zonas de protección.</p>
+            </div>
+            <div class="data-box">
+                <h3>Metas Específicas</h3>
+                <p>Analizar la cadena de tráfico de la Totoaba y proponer soluciones digitales que involucren a la sociedad civil en la vigilancia ambiental.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card reveal">
+        <h2>02. Metodología de Investigación</h2>
+        <p>Nuestra investigación se basó en una <strong>Ciberetnografía y Análisis de Datos Digitales</strong>. Recopilamos información de fuentes primarias como el Comité Internacional para la Recuperación de la Vaquita (CIRVA) y la UNESCO, cruzando datos entre reportes de captura ilegal y censos acústicos más recientes (2024-2026).</p>
+    </section>
+
+    <section class="section-card reveal">
+        <h2>03. Diagnóstico Crítico</h2>
+        <div class="info-grid" style="align-items: center;">
+            <div>
+                <p>El problema principal radica en las redes de enmalle "agalleras". Aunque el objetivo de los pescadores es el pez <strong>Totoaba</strong>, la vaquita queda atrapada accidentalmente. Al ser un mamífero, necesita salir a respirar; al quedar enredada, muere por asfixia en cuestión de minutos.</p>
+            </div>
+            <div class="data-box" style="text-align: center;">
+                <span class="stat">&lt; 10</span>
+                <p style="text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600;">Ejemplares estimados en libertad</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card reveal">
+        <h2>04. Análisis y Prospectiva</h2>
+        <p>A pesar de la creación de la "Zona de Tolerancia Cero", la presión económica sobre las comunidades pesqueras mantiene activa la presencia de redes ilegales. <strong>Nuestra conclusión</strong> es que la tecnología de monitoreo remoto y el uso de drones son herramientas vitales, pero insuficientes si no se detiene la demanda internacional del buche de totoaba.</p>
+        <blockquote>"La extinción es para siempre, pero nuestra indiferencia es opcional."</blockquote>
+    </section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    <h2>Equipo de Investigación</h2>
+    <ul class="team-list">
+        <li>[Nombre 1]</li>
+        <li>[Nombre 2]</li>
+        <li>[Nombre 3]</li>
+        <li>[Nombre 4]</li>
+    </ul>
+    <p class="credits">Grupo: [Tu Grupo] | Proyecto Digital Colaborativo 2026</p>
+</footer>
+
+<script>
+// Generate bubbles
+const container = document.getElementById('bubbles');
+for (let i = 0; i < 20; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = Math.random() * 20 + 5;
+    b.style.width = size + 'px';
+    b.style.height = size + 'px';
+    b.style.left = Math.random() * 100 + '%';
+    b.style.animationDelay = Math.random() * 15 + 's';
+    b.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    container.appendChild(b);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
